@@ -1,39 +1,76 @@
-#include<iostream>
-#include<string>
-using namespace std;
- 
-class University{
-public:
-void universityInfo(){
-    cout<<"University:BUBT"<<endl;
-}
-};
-class Department:public University{
-public:
-void departmentInfo(){
-   cout<<"Depertment:CSE"<<endl;
-}
-};
-class Student:public Department{
-private:
-string name;
-int id;
-public:
-Student(string n,int i){
-name=n;
-id=i;
-}
-void studentInfo(){
-cout<<"Name:"<<name<<endl;
-cout<<"ID:"<<id<<endl;
-}
-};
-int main(){
-    Student s1("tas",203);
-    
-    s1.universityInfo();
-    s1.departmentInfo();
-    s1.studentInfo();
+#include <iostream>
 
-    return 0;
+using namespace std;
+
+class Vehicle
+{
+public:
+
+    virtual void calculateRent()
+    {
+        cout << "Vehicle rent" << endl;
+    }
+};
+
+class Car : public Vehicle
+{
+private:
+
+    double rate;
+
+    int time;
+
+public:
+
+    Car(double rate, int time)
+    {
+        this -> rate = rate;
+
+        this -> time = time;
+    }
+
+    void calculateRent()
+    {
+        cout << "car rent" << endl;
+    }
+};
+
+class Motorcycle : public Vehicle
+{
+private:
+
+    double rate;
+
+    int time;
+
+public:
+
+    Motorcycle(double rate, int time)
+    {
+        this -> rate = rate;
+
+        this -> time = time;
+    }
+
+    void calculateRent()
+    {
+        cout << "Motorcycle rent" << endl;
+    }
+};
+
+int main()
+{
+    Vehicle *v;
+
+    Car c(15, 24);
+
+    v = &c;
+
+    v->calculateRent();
+
+    Motorcycle m(10, 24);
+
+    v = &m;
+
+    v->calculateRent();
 }
